@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BUFoundIT</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+:root{--bg:#c9d9e8;--paper:#f4f8fc;--card:#fff;--line:#e0e8f0;--tx:#0f2540;--mu:#566b83;--soft:#eaf2f9;--navy:#0a2f5c;--blue:#0b7cbd;--blue2:#2ba3e6;--or:#f47b20;--or2:#d85c10;--f:'Manrope',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#07121f;--paper:#0c1c30;--card:#122641;--line:#23405f;--tx:#e8f2fb;--mu:#9db6d0;--soft:#183253}}
+:root[data-theme="dark"]{--bg:#07121f;--paper:#0c1c30;--card:#122641;--line:#23405f;--tx:#e8f2fb;--mu:#9db6d0;--soft:#183253}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);font-family:var(--f);color:var(--tx);display:flex;justify-content:center;align-items:center;font-size:15px}
+#app{width:100%;max-width:400px;height:100%;max-height:820px;background:var(--paper);position:relative;overflow:hidden;display:flex;flex-direction:column}
+@media(min-width:500px){#app{height:92vh;border-radius:26px;box-shadow:0 24px 60px rgba(7,18,31,.28)}}
+.top{background:var(--navy);padding:calc(14px + env(safe-area-inset-top,0px)) 20px 14px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:22px;color:#fff;letter-spacing:-.3px}.logo .b{color:var(--blue2)}.logo .u{color:var(--or)}
+.chip{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);color:#fff;border-radius:99px;padding:6px 12px 6px 9px;font-size:13px;font-weight:700}
+.chip[hidden]{display:none}
+.screen{display:none;flex:1;overflow-y:auto;padding:22px 20px 28px;flex-direction:column;gap:16px}
+.screen.on{display:flex}.flush{padding:0;gap:0}
+h1{font-size:30px;font-weight:800;line-height:1.15;letter-spacing:-.6px}
+h2{font-size:22px;font-weight:800;letter-spacing:-.4px}h3{font-size:15px;font-weight:700}
+p,.mu{color:var(--mu);font-size:14px;line-height:1.5}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit;text-align:left}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+.btn{width:100%;text-align:center;padding:14px;border-radius:10px;font-weight:700;background:var(--blue);color:#fff}
+.btn.or{background:var(--or2)}.btn.line{background:none;border:1.5px solid var(--line);color:var(--tx)}
+.link{color:var(--blue);font-weight:700;font-size:14px;display:inline-flex;gap:4px;align-items:center}
+[data-theme="dark"] .link,[data-theme="dark"] .btn{--blue:#2f95d0}
+label{font-size:13px;font-weight:700;display:flex;flex-direction:column;gap:6px}
+input,select{font:inherit;font-weight:500;width:100%;padding:12px 13px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--tx)}
+.err{color:var(--or2);font-size:13px;font-weight:600;min-height:18px}
+.hero{background:var(--navy);color:#fff;padding:12px 20px 44px;display:flex;flex-direction:column;gap:12px}.hero p{color:#b9cde2}
+.sheet{background:var(--paper);border-radius:22px 22px 0 0;margin-top:-22px;padding:24px 20px;display:flex;flex-direction:column;gap:14px;flex:1}
+.hint{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--mu);line-height:1.45}
+.ico{width:42px;height:42px;border-radius:10px;background:var(--soft);color:var(--blue);display:grid;place-items:center;flex:none}
+.list{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.ri{display:flex;gap:12px;align-items:center;padding:12px 14px;width:100%;border-top:1px solid var(--line)}.ri:first-child{border-top:0}
+.ri small{display:flex;gap:4px;align-items:center;color:var(--mu);font-size:12.5px;margin-top:2px}
+.grow{flex:1;min-width:0}
+.pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.Available{background:#e0f3e8;color:#14633a}.Claimed{background:#ffe9d8;color:#9a4308}.Returned{background:#e6ecf3;color:#41536a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px;font-weight:700}
+.tile .ico{background:var(--navy);color:#fff}.tile.f .ico{background:var(--or2)}
+.tile small{font-weight:500;color:var(--mu);font-size:12.5px;display:block;margin-top:2px}
+.search{display:flex;gap:10px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:12px 13px;color:var(--mu);width:100%}
+.search input{border:0;padding:0;background:none}
+.sec{display:flex;justify-content:space-between;align-items:center}
+.seg{display:flex;background:var(--soft);border-radius:10px;padding:3px}
+.seg button{flex:1;text-align:center;padding:9px 4px;border-radius:8px;font-size:13px;font-weight:700;color:var(--mu)}
+.seg button.cur{background:var(--card);color:var(--tx);box-shadow:0 1px 3px rgba(10,47,92,.15)}
+.kv{display:flex;justify-content:space-between;padding:12px 14px;border-top:1px solid var(--line);font-size:14px}.kv:first-child{border-top:0}.kv span:first-child{color:var(--mu)}.kv b{font-weight:700}
+.note{background:var(--soft);border-radius:10px;padding:12px 14px;display:flex;gap:10px;font-size:13px;color:var(--mu);line-height:1.45}
+.drop{border:1.5px dashed var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--mu);font-size:13px;font-weight:600;width:100%;text-align:center}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.sw input{width:44px;height:26px;appearance:none;background:var(--line);border-radius:99px;position:relative;cursor:pointer;border:0;padding:0;flex:none;transition:.2s}
+.sw input:before{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked{background:var(--blue)}.sw input:checked:before{left:21px}
+.steps{display:flex;gap:0}.st{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--mu);position:relative;text-align:center}
+.st i{width:24px;height:24px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--mu);font-style:normal;font-size:12px;font-weight:800;z-index:1}
+.st:not(:last-child):after{content:"";position:absolute;top:11px;left:50%;width:100%;height:2px;background:var(--line)}
+.st.done i,.st.now i{background:var(--blue);color:#fff}.st.done:after{background:var(--blue)}.st.now{color:var(--tx)}.st.now i{box-shadow:0 0 0 4px var(--soft)}
+.bub{padding:10px 13px;border-radius:14px;max-width:80%;font-size:14px;line-height:1.4}
+.them{background:var(--card);border:1px solid var(--line);align-self:flex-start}.me{background:var(--blue);color:#fff;align-self:flex-end}
+.sys{align-self:center;font-size:12px;color:var(--mu);text-align:center}
+.opt{display:flex;gap:12px;align-items:center;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);width:100%}
+.opt:before{content:"";width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex:none}
+.opt.cur{border-color:var(--blue);background:var(--soft)}.opt.cur:before{border-color:var(--blue);background:radial-gradient(var(--blue) 45%,transparent 50%)}
+.badge{width:96px;height:96px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 6px var(--or);animation:in .5s ease-out both}
+@keyframes in{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.center{align-items:center;justify-content:center;text-align:center}
+.av{width:56px;height:56px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:20px}
+.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--or);width:0;transition:width .7s}
+.rung{display:flex;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--line);font-weight:600}.rung:first-child{border-top:0}
+.rung.cur{background:var(--soft);font-weight:800}.rung.lock{color:var(--mu)}.rung span:last-child{margin-left:auto;font-size:12.5px;color:var(--mu);font-weight:600}
+nav{display:none;background:var(--card);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px));justify-content:space-around;align-items:center}
+nav.on{display:flex}
+nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--mu);padding:4px 10px;flex:1}
+nav button.cur{color:var(--blue)}
+nav .fab{background:var(--or2);color:#fff;width:48px;height:48px;border-radius:14px;justify-content:center;flex:none;margin:0 6px}
+.toast{position:absolute;left:20px;right:20px;bottom:86px;background:var(--navy);color:#fff;padding:12px 14px;border-radius:10px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s}.toast.on{opacity:1}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.chips button{flex:none;padding:8px 14px;border-radius:99px;background:var(--soft);font-size:13px;font-weight:700;color:var(--tx)}.chips button.cur{background:var(--navy);color:#fff}
+.plan{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.plan:before{content:"";position:absolute;left:12px;right:12px;top:50%;height:10px;margin-top:-5px;background:var(--soft);border-radius:6px}
+.bld{position:relative;z-index:1;min-height:68px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:800;font-size:14px;text-align:center;padding:6px 4px}
+.bld.cur{background:var(--navy);color:#fff;border-color:var(--navy)}
+.gate{grid-column:1/-1;text-align:center;font-size:12px;font-weight:700;color:var(--mu);position:relative;z-index:1}
+.loc{display:flex;gap:10px;align-items:center;justify-content:space-between;width:100%;padding:12px 13px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:500}
+.Lost{background:#fde7e7;color:#9b1c1c}.thumb{width:100%;height:160px;object-fit:cover;border-radius:14px}.ri>img{width:42px;height:42px;border-radius:10px;object-fit:cover;flex:none}.row2{display:flex;gap:8px}.chat{display:flex;gap:8px}.chat .btn{width:auto;padding:0 18px}.sys{padding:4px 0}
+@media(prefers-reduced-motion:reduce){.badge{animation:none}.bar i,.sw input,.sw input:before{transition:none}}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="top"><div class="logo"><span class="b">B</span><span class="u">U</span>FoundIT</div><button class="chip" id="chip" hidden onclick="go('profile')"><i data-i="award" data-s="16"></i><span id="chipT">Helper</span></button></header>
+
+<section class="screen flush on" id="welcome">
+  <div class="hero"><h1>Lost it? Found it?<br>Let’s get it home.</h1><p>The lost-and-found for Bicol University students, verified with your BU email.</p></div>
+  <div class="sheet">
+    <label>BU email<input id="email" type="email" placeholder="name@bicol-u.edu.ph" autocomplete="email"></label>
+    <div class="err" id="emailErr"></div>
+    <button class="btn" onclick="sendCode()">Send verification code</button>
+    <button class="link" style="justify-content:center" onclick="fillDemo()">Use a demo email</button>
+    <div class="hint"><i data-i="lock" data-s="16"></i><span>Only @bicol-u.edu.ph addresses can join. Your phone number and email are never shown to other users.</span></div>
+  </div>
+</section>
+
+<section class="screen" id="code">
+  <button class="link" onclick="go('welcome')"><i data-i="back" data-s="18"></i>Back</button>
+  <h2>Enter your code</h2>
+  <p>We sent a 6-digit code to <b id="sentTo"></b>. This demo has no email server, so your code is <b id="demoCode"></b>.</p>
+  <input id="otp" inputmode="numeric" maxlength="6" placeholder="000000" style="font-size:26px;letter-spacing:8px;text-align:center;font-weight:700">
+  <div class="err" id="otpErr"></div>
+  <button class="btn" onclick="verify()">Verify and continue</button>
+</section>
+
+<section class="screen" id="tour">
+  <h2>Welcome to BUFoundIT</h2>
+  <div class="list">
+    <div class="ri"><span class="ico"><i data-i="camera"></i></span><div class="grow"><h3>Report in a minute</h3><p>Add a photo and pin the place.</p></div></div>
+    <div class="ri"><span class="ico"><i data-i="lock"></i></span><div class="grow"><h3>Stay private</h3><p>Chat with nicknames and meet in public spots.</p></div></div>
+    <div class="ri"><span class="ico"><i data-i="award"></i></span><div class="grow"><h3>Earn titles</h3><p>Each confirmed return moves you up.</p></div></div>
+  </div>
+  <label>Choose a nickname<input id="nick" value="Mayon Ranger"></label>
+  <button class="btn" onclick="start()">Get started</button>
+</section>
+
+<section class="screen" id="home">
+  <div><p>Welcome back</p><h2 id="hi">Hi!</h2></div>
+  <button class="search" onclick="go('search')"><i data-i="search" data-s="18"></i>Search by item, color, or place</button>
+  <div class="two">
+    <button class="tile" onclick="report('lost')"><span class="ico"><i data-i="search"></i></span><span>I lost something<small>Report it</small></span></button>
+    <button class="tile f" onclick="report('found')"><span class="ico"><i data-i="gift"></i></span><span>I found something<small>Post it</small></span></button>
+  </div>
+  <div class="sec"><h3>Recently found</h3><button class="link" onclick="go('search')">See all</button></div>
+  <div class="list" id="feed"></div>
+</section>
+
+<section class="screen" id="search">
+  <h2>Search items</h2>
+  <label class="search" style="flex-direction:row;font-weight:500"><i data-i="search" data-s="18"></i><input id="q" placeholder="Try “bottle” or “library”" oninput="renderList()" aria-label="Search items"></label>
+  <div class="seg" id="seg"></div>
+  <div id="list"></div>
+</section>
+
+<section class="screen" id="detail">
+  <button class="link" onclick="go('search')"><i data-i="back" data-s="18"></i>Back to results</button>
+  <div class="ico" style="width:100%;height:120px;border-radius:14px" id="dIcon"></div>
+  <div class="sec"><h2 id="dName"></h2><span class="pill" id="dTag"></span></div>
+  <p id="dDesc"></p>
+  <div class="list"><div class="kv"><span id="dWL">Found at</span><b id="dWhere"></b></div><div class="kv"><span>Date</span><b id="dDate"></b></div><div class="kv"><span>Currently with</span><b id="dHeld"></b></div></div>
+  <div class="note"><i data-i="lock" data-s="16"></i><span>Some details are hidden on purpose. You’ll confirm it’s yours before anything is released.</span></div>
+  <button class="btn line" onclick="openMap('view')">View on map</button>
+  <label id="claimBox" style="display:none">Describe something only the owner would know<input id="proof" placeholder="e.g., sticker, scratch, lock screen"></label>
+  <button class="btn" id="claimBtn" onclick="claim()">Claim this item</button>
+  <button class="btn line" id="delBtn" onclick="delItem()" style="display:none">Delete my post</button>
+</section>
+
+<section class="screen" id="report">
+  <h2 id="rTitle">Report</h2>
+  <div class="seg"><button id="tLost" onclick="report('lost')">Lost</button><button id="tFound" onclick="report('found')">Found</button></div>
+  <label>Item name<input id="rName" placeholder="e.g., Black umbrella"></label>
+  <label>Category<select id="rCat"><option>Bottle or bag</option><option>School supplies</option><option>ID or cards</option><option>Gadgets</option><option>Clothing</option><option>Other</option></select></label>
+  <label><span id="rWhereL">Place</span><button class="loc" type="button" onclick="openMap('pick')"><span id="rLoc">Pin the campus and building</span><span class="link">Open map</span></button></label>
+  <label id="rKeep">Where is it now?<select id="rHeld"><option>With me</option><option>Lost &amp; Found office</option></select></label>
+  <label>Private identifying detail<input id="rPriv" placeholder="Hidden from other users"></label>
+  <button class="drop" type="button" onclick="$('rPhoto').click()"><i data-i="camera" data-s="22"></i><span id="rDropT">Add a photo (optional)</span></button><input type="file" id="rPhoto" accept="image/*" hidden onchange="photoPick()">
+  <div class="sw" id="rewardBox"><div><h3>Offer a thank-you reward</h3><p>Optional. Not needed to get your item back.</p></div><input type="checkbox" id="rReward" aria-label="Offer a reward"></div>
+  <button class="btn" onclick="submitReport()">Submit report</button>
+</section>
+
+<section class="screen" id="activity">
+  <h2>Activity</h2>
+  <div id="act" style="display:flex;flex-direction:column;gap:12px"></div>
+</section>
+
+<section class="screen" id="thread">
+  <button class="link" onclick="go('activity')"><i data-i="back" data-s="18"></i>Back</button>
+  <h2 id="tName"></h2>
+  <div class="steps" id="steps"></div>
+  <div id="tBody" style="display:flex;flex-direction:column;gap:10px"></div>
+</section>
+
+<section class="screen" id="reward">
+  <h2>Maria sent a thank-you</h2>
+  <p>Rewards are optional and arranged between the two of you. BUFoundIT doesn’t hold or move money.</p>
+  <button class="opt" onclick="pick(this)"><div><h3>₱50 load</h3><p>Sent after handover</p></div></button>
+  <button class="opt" onclick="pick(this)"><div><h3>₱100 cash</h3><p>Paid at the meetup</p></div></button>
+  <button class="opt" onclick="pick(this)"><div><h3>Thank you only</h3><p>No reward</p></div></button>
+  <button class="btn" onclick="afterReward()">Continue</button>
+</section>
+
+<section class="screen center" id="rank">
+  <div class="badge"><i data-i="award" data-s="44"></i></div>
+  <h2 id="rankT"></h2>
+  <p id="rankP"></p>
+  <button class="btn" onclick="go('profile')">View my titles</button>
+</section>
+
+<section class="screen" id="profile">
+  <div style="display:flex;gap:14px;align-items:center"><div class="av" id="pAv">M</div><div><h2 id="pName">Mayon Ranger</h2><p style="display:flex;gap:4px;align-items:center"><i data-i="check" data-s="15"></i>Verified BU student</p></div></div>
+  <div class="list" style="padding:16px;display:flex;flex-direction:column;gap:10px"><div class="sec"><h3 id="pRank">Helper</h3><b id="pCount">2 returns</b></div><div class="bar"><i id="pBar"></i></div><p id="pNext"></p></div>
+  <h3>Titles</h3>
+  <div class="list" id="ladder"></div>
+  <button class="btn line" onclick="resetDemo()">Reset demo data</button>
+</section>
+
+<section class="screen" id="map">
+  <button class="link" onclick="mapBack()"><i data-i="back" data-s="18"></i>Back</button>
+  <h2 id="mTitle">Pin the location</h2>
+  <div class="chips" id="mChips"></div>
+  <div class="plan" id="plan"></div>
+  <p class="mu" style="font-size:12px">Schematic layout, not to scale. Tap a building to pin it.</p>
+  <div class="loc" id="mSel"></div>
+  <button class="btn" id="mBtn" onclick="mapConfirm()">Confirm location</button>
+</section>
+
+<div class="toast" id="toast" role="status"></div>
+<nav id="nav">
+  <button data-s="home" onclick="go('home')"><i data-i="home"></i>Home</button>
+  <button data-s="search" onclick="go('search')"><i data-i="search"></i>Search</button>
+  <button class="fab" onclick="report('found')" aria-label="New report"><i data-i="plus" data-s="24"></i></button>
+  <button data-s="activity" onclick="go('activity')"><i data-i="chat"></i>Activity</button>
+  <button data-s="profile" onclick="go('profile')"><i data-i="user"></i>Profile</button>
+</nav>
+</div>
+
+<script>
+var P={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',plus:'<path d="M12 5v14M5 12h14"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',pin:'<path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',check:'<path d="M5 12.5l4.5 4.5L19 7"/>',bottle:'<path d="M10 3h4v3l1.5 2.5V20a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1V8.5L10 6z"/>',book:'<path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h12"/>',umbrella:'<path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6a2 2 0 0 0 4 0"/>',calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/>',card:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>',back:'<path d="M15 5l-7 7 7 7"/>',gift:'<rect x="4" y="9" width="16" height="11" rx="1"/><path d="M12 9v11M3 9h18M12 9C9 9 8 5 10.5 5S12 9 12 9zm0 0c3 0 4-4 1.5-4S12 9 12 9z"/>',award:'<circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L7 21l5-3 5 3-1.5-7.5"/>'};
+function ic(n,s){return '<svg viewBox="0 0 24 24" width="'+(s||20)+'" height="'+(s||20)+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+P[n]+'</svg>'}
+function hyd(){document.querySelectorAll('[data-i]').forEach(function(e){e.innerHTML=ic(e.dataset.i,+e.dataset.s||20);e.style.display='inline-flex'})}
+var items=[
+ {n:'Blue Water Bottle',i:'bottle',c:'lw',u:'CS',s:'Available',dt:'Nov 27',h:'Finder',d:'Insulated bottle with a sticker on the side.'},
+ {n:'Student Notebook',i:'book',c:'lw',u:'CAL',s:'Available',dt:'Nov 26',h:'Finder',d:'Blue cover with handwritten notes inside.'},
+ {n:'Umbrella',i:'umbrella',c:'da',u:'CBEM',s:'Returned',dt:'Nov 24',h:'Returned to owner',d:'Red folding umbrella. Back with its owner.'},
+ {n:'Scientific Calculator',i:'calc',c:'le',u:'CENG',s:'Claimed',dt:'Nov 25',h:'Finder',d:'A claim is being verified.'},
+ {n:'ID holder',i:'card',c:'lw',u:'ILS',s:'Available',dt:'Nov 28',h:'Lost & Found office',d:'Details are hidden to protect the owner.'},
+ {n:'Black Wallet',i:'card',c:'da',u:'CSSP',s:'Lost',t:'lost',dt:'Nov 29',h:'Owner',d:'Lost near the CSSP entrance. Reward offered.'}
+];
+var ranks=[['Newcomer',0],['Helper',1],['Trusted Finder',3],['Campus Hero',6],['Good Samaritan',10]];
+var campuses=[
+ {id:'lw',s:'Legazpi West',n:'Bicol University Legazpi – West Campus',units:[['CAL','College of Arts and Letters'],['CE','College of Education'],['CN','College of Nursing'],['CS','College of Science'],['CDM','College of Dental Medicine'],['CL','College of Law'],['CM','College of Medicine'],['IPESR','Institute of Physical Education, Sports and Recreation'],['JMRIGD','Jesse M. Robredo Institute of Governance and Development'],['BUGS','BU Graduate School'],['BUOU','BU Open University'],['ILS','Integrated Laboratory School']]},
+ {id:'le',s:'Legazpi East',n:'Bicol University Legazpi – East Campus',units:[['CENG','College of Engineering'],['CIT','College of Industrial Technology'],['IDeA','Institute of Design and Architecture']]},
+ {id:'da',s:'Daraga',n:'Bicol University Daraga',units:[['CSSP','College of Social Sciences and Philosophy'],['CBEM','College of Business, Economics and Management']]},
+ {id:'gu',s:'Guinobatan',n:'Bicol University Guinobatan',units:[['CAF','College of Agriculture and Forestry']]},
+ {id:'ta',s:'Tabaco',n:'Bicol University Tabaco',units:[['BU Tabaco','Bicol University Tabaco']]},
+ {id:'po',s:'Polangui',n:'Bicol University Polangui',units:[['BU Polangui','Bicol University Polangui']]},
+ {id:'gb',s:'Gubat',n:'Bicol University Gubat',units:[['BU Gubat','Bicol University Gubat']]}
+];
+function campusById(id){return campuses.filter(function(c){return c.id===id})[0]}
+function placeOf(it){return it.u+' · '+campusById(it.c).s}
+items.forEach(function(it){it.p=placeOf(it)});
+var mCamp='lw',mUnit=null,mMode='pick',pinned=null,curItem=null;
+var returns=0,filter='All',nick='Mayon Ranger',stage=2,code='',verified=0,rType='found',photo=null,newRank=0;
+var $=function(i){return document.getElementById(i)};
+var catIc={'Bottle or bag':'bottle','School supplies':'book','ID or cards':'card','Gadgets':'calc','Clothing':'umbrella','Other':'gift'};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function words(s){return s.toLowerCase().split(/\W+/).filter(function(w){return w.length>2})}
+function rk(n){var r=0;ranks.forEach(function(x,i){if(n>=x[1])r=i});return r}
+function save(){try{localStorage.setItem('bfi2',JSON.stringify({items:items,returns:returns,nick:nick,v:verified}))}catch(e){toast('Storage is full. Delete old posts or photos.')}}
+try{var S=JSON.parse(localStorage.getItem('bfi2')||'null');if(S){items=S.items;returns=S.returns;nick=S.nick;verified=S.v}}catch(e){}
+function resetDemo(){try{localStorage.removeItem('bfi2')}catch(e){}location.reload()}
+function photoPick(){
+  var f=$('rPhoto').files[0];if(!f)return;var r=new FileReader();
+  r.onload=function(){var im=new Image();im.onload=function(){var k=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.7);$('rDropT').textContent='Photo added. Tap to change.'};im.src=r.result};
+  r.readAsDataURL(f);
+}
+function delItem(){items.splice(items.indexOf(curItem),1);save();toast('Post deleted.');go('search')}
+function stateTxt(it){return it.s==='Returned'?'Returned to owner':it.claim?(it.claim.ok?'Handover in progress':it.mine?'Claim to review':'Waiting for finder approval'):'No claims yet'}
+function renderAct(){
+  var mine=[],cl=[];items.forEach(function(it,i){if(it.mine)mine.push(i);else if(it.claim&&it.claim.mine)cl.push(i)});
+  function blk(t,a){return '<h3>'+t+'</h3>'+(a.length?'<div class="list">'+a.map(function(i){var it=items[i];return '<button class="ri" onclick="openThread('+i+')"><span class="ico">'+ic(it.i)+'</span><span class="grow"><h3>'+esc(it.n)+'</h3><small>'+stateTxt(it)+'</small></span><span class="pill '+it.s+'">'+it.s+'</span></button>'}).join('')+'</div>':'<p>Nothing yet. Report an item or claim one from Search.</p>')}
+  $('act').innerHTML=blk('My posts',mine)+blk('My claims',cl);
+}
+function openThread(i){curItem=items[i];go('thread');renderThread()}
+function renderThread(){
+  var it=curItem,c=it.claim,h='';
+  stage=it.s==='Returned'?4:c?(c.ok?2:1):0;renderSteps();$('tName').textContent=it.n;
+  if(!c){h='<p>No claims yet. When someone claims this item, you can review their proof here.</p>';if(it.mine&&it.t!=='lost')h+='<button class="btn line" onclick="fakeClaim()">Demo: simulate a claim from another student</button>'}
+  else if(!c.ok){h='<div class="note"><span>Proof from claimant: <b>'+esc(c.proof)+'</b></span></div>'+(it.mine?'<div class="row2"><button class="btn" onclick="decide(1)">Approve</button><button class="btn line" onclick="decide(0)">Decline</button></div>':'<p>Waiting for the finder to review your claim.</p><button class="btn line" onclick="decide(1)">Demo: finder approves</button>')}
+  else{h='<div class="sys">Claim approved. Chat is open. Meet in a public spot.</div>'+(it.msgs||[]).map(function(m){return '<div class="bub '+(m.me?'me':'them')+'">'+esc(m.t)+'</div>'}).join('');
+    h+=it.s==='Returned'?'<div class="sys">Returned. Thank you!</div>':'<div class="chat"><input id="msg" placeholder="Message" aria-label="Message"><button class="btn" onclick="send()">Send</button></div><button class="btn line" onclick="handover()">Confirm handover complete</button>'}
+  $('tBody').innerHTML=h;
+}
+function fakeClaim(){curItem.claim={proof:'Has a Mayon sticker and a scratch near the cap',by:'Maria'};curItem.s='Claimed';save();renderThread()}
+function decide(ok){if(ok)curItem.claim.ok=1;else{curItem.claim=null;curItem.s='Available'}save();renderThread()}
+function send(){var t=$('msg').value.trim();if(!t)return;(curItem.msgs=curItem.msgs||[]).push({me:1,t:t});save();renderThread()}
+function afterReward(){
+  if(newRank){var r=ranks[rk(returns)][0];$('rankT').textContent='You’re now '+(/^[AEIOU]/.test(r)?'an ':'a ')+r;$('rankP').textContent=returns+' confirmed return'+(returns>1?'s':'')+'. Keep going!';newRank=0;go('rank')}else go('profile');
+}
+function go(id){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.toggle('on',s.id===id)});
+  $('nav').classList.toggle('on',['home','search','activity','profile','detail','report','thread'].indexOf(id)>-1);
+  document.querySelectorAll('nav [data-s]').forEach(function(b){b.classList.toggle('cur',b.dataset.s===id)});
+  if(id==='home')renderFeed();if(id==='search')renderList();if(id==='profile')renderProfile();if(id==='activity')renderAct();
+  $(id).scrollTop=0;
+}
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(function(){e.classList.remove('on')},2400)}
+function fillDemo(){$('email').value='juan.delacruz@bicol-u.edu.ph'}
+function sendCode(){
+  var v=$('email').value.trim().toLowerCase();
+  if(!/^[^@\s]+@bicol-u\.edu\.ph$/.test(v)){$('emailErr').textContent='Use your @bicol-u.edu.ph email to verify you’re a BU student.';return}
+  $('emailErr').textContent='';$('sentTo').textContent=v;code=String(Math.floor(100000+Math.random()*900000));$('demoCode').textContent=code;$('otp').value='';go('code');
+}
+function verify(){
+  if($('otp').value!==code){$('otpErr').textContent='That code doesn’t match. Try again.';return}
+  $('otpErr').textContent='';go('tour');
+}
+function start(){nick=$('nick').value||nick;verified=1;save();$('chip').hidden=false;$('hi').textContent=nick;$('pName').textContent=nick;$('pAv').textContent=nick.charAt(0).toUpperCase();renderProfile();go('home')}
+function row(it,i){
+  return '<button class="ri" onclick="openItem('+i+')">'+(it.img?'<img src="'+it.img+'" alt="">':'<span class="ico">'+ic(it.i)+'</span>')+'<span class="grow"><h3>'+esc(it.n)+'</h3><small>'+ic('pin',13)+it.p+'</small></span><span class="pill '+it.s+'">'+it.s+'</span></button>';
+}
+function renderFeed(){$('feed').innerHTML=items.map(function(it,i){return [it,i]}).filter(function(p){return p[0].t!=='lost'}).slice(0,3).map(function(p){return row(p[0],p[1])}).join('')}
+function renderList(){
+  $('seg').innerHTML=['All','Available','Claimed','Returned','Lost'].map(function(x){return '<button class="'+(x===filter?'cur':'')+'" onclick="setF(\''+x+'\')">'+x+'</button>'}).join('');
+  var q=($('q').value||'').toLowerCase();
+  var h=items.map(function(it,i){return [it,i]}).filter(function(p){return (filter==='All'||p[0].s===filter)&&(p[0].n+p[0].p+(p[0].cat||'')).toLowerCase().indexOf(q)>-1}).map(function(p){return row(p[0],p[1])}).join('');
+  $('list').innerHTML=h?'<div class="list">'+h+'</div>':'<p>No matches yet. Try fewer words, or report the item as lost and we’ll alert you when something similar is found.</p>';
+}
+function setF(x){filter=x;renderList()}
+function openItem(i){
+  var it=items[i];curItem=it;$('dIcon').innerHTML=it.img?'<img class="thumb" style="height:120px" src="'+it.img+'" alt="">':ic(it.i,44);$('dWL').textContent=it.t==='lost'?'Last seen':'Found at';$('delBtn').style.display=it.mine?'block':'none';$('dName').textContent=it.n;
+  $('dTag').textContent=it.s;$('dTag').className='pill '+it.s;$('dDesc').textContent=it.d;
+  $('dWhere').textContent=it.p;$('dDate').textContent=it.dt;$('dHeld').textContent=it.h;
+  $('claimBox').style.display='none';$('claimBtn').style.display=!it.mine&&(it.s==='Available'||it.s==='Lost')?'block':'none';$('claimBtn').textContent=it.s==='Lost'?'I found this item':'Claim this item';go('detail');
+}
+function claim(){if(curItem.s==='Lost'){report('found');$('rName').value=curItem.n;return}
+  if($('claimBox').style.display==='none'){$('claimBox').style.display='flex';$('claimBtn').textContent='Send claim';return}
+  if(!$('proof').value.trim()){toast('Add a detail only the owner would know');return}
+  curItem.claim={proof:$('proof').value.trim(),mine:1};curItem.s='Claimed';save();$('proof').value='';toast('Claim sent. Chat opens once the finder approves.');go('activity');
+}
+function report(t){rType=t;
+  $('rTitle').textContent=t==='lost'?'Report a lost item':'Report a found item';
+  $('tLost').className=t==='lost'?'cur':'';$('tFound').className=t==='found'?'cur':'';
+  $('rKeep').style.display=t==='found'?'flex':'none';$('rewardBox').style.display=t==='lost'?'flex':'none';
+  $('rWhereL').textContent=t==='lost'?'Last seen':'Place found';go('report');
+}
+function submitReport(){
+  if(!$('rName').value.trim()){toast('Add an item name first');return}
+  if(!pinned){toast('Pin the location on the map first');return}
+  var cat=$('rCat').value,L=rType==='lost';
+  var it={n:$('rName').value.trim(),i:catIc[cat]||'gift',cat:cat,c:pinned.c,u:pinned.u,t:rType,s:L?'Lost':'Available',mine:1,dt:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'}),h:L?'Owner':($('rHeld').value==='With me'?'Finder':'Lost & Found office'),d:L?'Reported lost. Tap “I found this item” if you have seen it.':'Posted by '+nick+'. Private details are hidden.',priv:$('rPriv').value.trim(),img:photo,reward:$('rReward').checked,msgs:[]};
+  it.p=placeOf(it);var w=words(it.n);
+  var m=items.filter(function(x){return !x.mine&&(L?x.t!=='lost'&&x.s==='Available':x.t==='lost'&&x.s==='Lost')&&(x.cat===cat||words(x.n).some(function(y){return w.indexOf(y)>-1}))});
+  items.unshift(it);save();
+  $('rName').value='';$('rPriv').value='';$('rReward').checked=false;photo=null;pinned=null;$('rLoc').textContent='Pin the campus and building';$('rDropT').textContent='Add a photo (optional)';
+  if(m.length){toast(m.length+' possible match'+(m.length>1?'es':'')+'. Check them now.');$('q').value='';filter=L?'Available':'Lost';go('search')}
+  else{toast('Report posted. We’ll alert you about possible matches.');go('home')}
+}
+function renderSteps(){
+  var s=['Reported','Verified','Handover','Returned'];
+  $('steps').innerHTML=s.map(function(x,i){return '<div class="st '+(i<stage?'done':i===stage?'now':'')+'"><i>'+(i<stage?ic('check',13):i+1)+'</i>'+x+'</div>'}).join('');
+}
+function handover(){
+  var it=curItem,fin=it.mine&&it.t!=='lost',b=rk(returns);
+  it.s='Returned';it.h='Returned to owner';if(fin)returns++;newRank=fin&&rk(returns)>b;save();renderThread();
+  if(fin)setTimeout(function(){go('reward')},700);
+}
+function pick(b){document.querySelectorAll('#reward .opt').forEach(function(x){x.classList.remove('cur')});b.classList.add('cur')}
+function renderProfile(){
+  var r=0;ranks.forEach(function(x,i){if(returns>=x[1])r=i});var nx=ranks[r+1];
+  $('pRank').textContent=ranks[r][0];$('pCount').textContent=returns+' returns';$('chipT').textContent=ranks[r][0];
+  var pct=nx?(returns-ranks[r][1])/(nx[1]-ranks[r][1])*100:100;setTimeout(function(){$('pBar').style.width=pct+'%'},50);
+  $('pNext').textContent=nx?(nx[1]-returns)+' more confirmed returns to become '+nx[0]+'.':'You’ve reached the top title.';
+  $('ladder').innerHTML=ranks.map(function(x,i){return '<div class="rung'+(i===r?' cur':i>r?' lock':'')+'"><span>'+(i<=r?ic('check',16):ic('lock',16))+'</span><span>'+x[0]+'</span><span>'+x[1]+'+ returns</span></div>'}).reverse().join('');
+}
+function openMap(mode){
+  mMode=mode;var src=mode==='view'?curItem:pinned;
+  mCamp=src?src.c:'lw';mUnit=src?src.u:null;
+  $('mTitle').textContent=mode==='view'?'Where it was found':'Pin the location';
+  $('mBtn').textContent=mode==='view'?'Back to item':'Confirm location';
+  renderMap();go('map');
+}
+function renderMap(){
+  $('mChips').innerHTML=campuses.map(function(c){return '<button class="'+(c.id===mCamp?'cur':'')+'" onclick="setCamp(\''+c.id+'\')">'+c.s+'</button>'}).join('');
+  var c=campusById(mCamp);
+  $('plan').innerHTML=c.units.map(function(u){var on=u[0]===mUnit;return '<button class="bld'+(on?' cur':'')+'" onclick="setUnit(\''+u[0]+'\')">'+(on?ic('pin',18):'')+u[0]+'</button>'}).join('')+'<div class="gate">Main gate</div>';
+  var u=mUnit?c.units.filter(function(x){return x[0]===mUnit})[0]:null;
+  $('mSel').innerHTML=u?'<span><b>'+u[0]+'</b><br><span class="mu">'+u[1]+'<br>'+c.n+'</span></span>':'<span class="mu">'+c.n+'<br>Tap a building on the map</span>';
+}
+function setCamp(id){mCamp=id;if(mMode==='pick')mUnit=null;renderMap()}
+function setUnit(u){if(mMode==='view')return;mUnit=u;renderMap()}
+function mapBack(){go(mMode==='view'?'detail':'report')}
+function mapConfirm(){
+  if(mMode==='pick'){if(!mUnit){toast('Tap a building to pin it');return}pinned={c:mCamp,u:mUnit};$('rLoc').textContent=placeOf(pinned);go('report');return}
+  go('detail');
+}
+hyd();if(verified){$('nick').value=nick;start()}
+</script>
+</body>
+</html>
